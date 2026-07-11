@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>About — The Odds</title>
+  <meta name="description" content="Why The Odds exists: a calm, honest memento mori built on open mortality data." />
+  <meta name="theme-color" content="#08080a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308080a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23e9c46a'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">The&nbsp;<em>Odds</em><span class="dot">.</span></a>
+    <nav class="nav">
+      <a href="index.html">Calculator</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="about.html" class="active">About</a>
+    </nav>
+  </header>
+
+  <main class="doc">
+    <div class="wrap">
+      <div class="eyebrow">About</div>
+      <h1>A statistical <em>memento mori</em></h1>
+      <p class="lead">
+        For most of history, being reminded of your own mortality was ordinary — a skull
+        on the desk, an hourglass in a painting. The Odds is a modern, quieter version of
+        the same idea, built from the best open data we have.
+      </p>
+
+      <h2>The idea</h2>
+      <p>
+        We're wired to feel death as a distant abstraction. But actuaries have always
+        known it as a number — a smooth, well-behaved curve that describes, with eerie
+        reliability, how a whole population lives and dies. This tool takes that curve and
+        turns it toward a single person: <b>you</b>, for a moment, as a data point.
+      </p>
+      <p>
+        It isn't meant to frighten. Seen calmly, a very small number over the next hour is
+        oddly reassuring — and the way it grows across a life is a plain, honest picture of
+        time. The intent is perspective, not dread.
+      </p>
+
+      <h2>The principles</h2>
+      <ul>
+        <li><b>Honest.</b> The numbers are population averages from a 2023 life table, and
+          we say so everywhere. No false precision, no pretending it knows anything about your life.</li>
+        <li><b>Private.</b> No backend, no accounts, no analytics. Your inputs never leave
+          your browser. There's nothing to leak because nothing is collected.</li>
+        <li><b>Open.</b> Built on public UN data, as a single static site anyone can host,
+          read, and check. The derivation is spelled out on the <a href="methodology.html">methodology page</a>.</li>
+      </ul>
+
+      <h2>How it's built</h2>
+      <p>
+        A pure client-side site — hand-written HTML, CSS, and vanilla JavaScript, no
+        frameworks. A one-off build script distils ~380&nbsp;MB of UN life tables into a
+        compact JSON file bundled with the page, so the whole thing loads fast and works
+        offline once cached. It's designed to be hosted for free on GitHub Pages, Netlify,
+        or Vercel.
+      </p>
+
+      <div class="callout">
+        <p><b>A note on care.</b> If thoughts of death are causing you distress, please reach
+        out to someone — a friend, a doctor, or a local crisis line. This is a statistics
+        toy, and a life table is the last thing that should have the final word about your life.</p>
+      </div>
+
+      <h2>Credits</h2>
+      <p>
+        Data from the <a href="https://population.un.org/wpp/" target="_blank" rel="noopener">UN
+        World Population Prospects 2024</a>, used under
+        <a href="https://creativecommons.org/licenses/by/3.0/igo/" target="_blank" rel="noopener">CC BY 3.0 IGO</a>.
+        Typefaces: Fraunces, Inter, and JetBrains Mono. Built as an independent project and
+        not affiliated with or endorsed by the United Nations.
+      </p>
+
+      <p style="margin-top:36px">
+        <a class="btn-ghost" href="index.html">← Back to the calculator</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Data: <a href="https://population.un.org/wpp/" target="_blank" rel="noopener">UN World Population Prospects 2024</a> · CC BY 3.0 IGO</span>
+      <span class="foot-links">
+        <a href="index.html">Calculator</a>
+        <a href="methodology.html">Methodology</a>
+      </span>
+      <p class="foot-disclaimer">
+        <b>Disclaimer.</b> The Odds is provided for general informational and entertainment
+        purposes only, on an “as is” basis with no warranties of any kind. It is not medical,
+        legal, financial, or actuarial advice and creates no professional relationship. The
+        figures are population-level statistical estimates that may be inaccurate or out of
+        date — do not rely on them for any decision. To the fullest extent permitted by law,
+        the creators accept no liability for any loss, harm, or distress arising from use of
+        this site.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

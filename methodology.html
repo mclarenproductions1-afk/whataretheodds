@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Methodology — The Odds</title>
+  <meta name="description" content="How The Odds turns UN 2024 life tables into hourly, daily, weekly, monthly, and yearly probabilities of dying — and the limits of that estimate." />
+  <meta name="theme-color" content="#08080a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308080a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23e9c46a'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <div class="bg-grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">The&nbsp;<em>Odds</em><span class="dot">.</span></a>
+    <nav class="nav">
+      <a href="index.html">Calculator</a>
+      <a href="methodology.html" class="active">Methodology</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main class="doc">
+    <div class="wrap">
+      <div class="eyebrow">Methodology &amp; FAQ</div>
+      <h1>How the <em>numbers</em> are made</h1>
+      <p class="lead">
+        The Odds is a small statistics experiment: it reads a national life table
+        and reflects your slice of it back to you. Here's exactly what's under the
+        hood — and, just as importantly, what it can't tell you.
+      </p>
+
+      <h2>The data</h2>
+      <p>
+        Every number comes from one source: the <b>United Nations World Population
+        Prospects 2024</b>, specifically the <b>complete (single-age) life tables</b>
+        for the most recent estimate year, <b>2023</b>.
+      </p>
+      <ul>
+        <li><b>237 countries and areas</b>, each with values by single year of age from 0 to 99.</li>
+        <li>Separate tables for <b>male</b> and <b>female</b>; the “Average” option is the mean of the two.</li>
+        <li>The core value is <b>q(x)</b> — the probability that a person at exact age <i>x</i> dies before reaching age <i>x</i>+1.</li>
+      </ul>
+      <p>
+        The full life tables are ~190&nbsp;MB compressed each. A build script filters
+        them down to just the 2023 values and bundles the result into a single
+        <b>~490&nbsp;KB JSON file</b> that ships with the site — so everything runs in your
+        browser with no server, no tracking, and no data leaving your device.
+      </p>
+      <span class="pill-source">◷ UN WPP 2024 · Medium variant · qx · reference year 2023</span>
+
+      <h2>From a year down to an hour</h2>
+      <p>
+        A life table gives an <b>annual</b> probability, q(x). To get shorter windows we
+        assume the risk is spread evenly across the year (a constant “force of
+        mortality”). The probability of dying within a fraction <i>t</i> of a year is then:
+      </p>
+      <div class="formula">
+        P(die within <span class="c">t</span> years) = 1 − (1 − q<span class="c">ₓ</span>)<span class="c"> ᵗ</span>
+      </div>
+      <p>Where <i>t</i> is the length of the window in years:</p>
+      <ul>
+        <li><b>Hour</b> → t = 1 / 8,766</li>
+        <li><b>Day</b> → t = 1 / 365.25</li>
+        <li><b>Week</b> → t = 7 / 365.25</li>
+        <li><b>Month</b> → t = 1 / 12</li>
+        <li><b>Year</b> → t = 1 &nbsp;(so it's exactly q<i>ₓ</i>)</li>
+      </ul>
+      <p>
+        The “1 in N” figure is simply 1 ÷ that probability, rounded for readability. The
+        live “since you arrived” counter uses the same formula with <i>t</i> equal to the
+        seconds you've spent on the page, divided by the number of seconds in a year.
+      </p>
+
+      <div class="callout">
+        <p><b>Why this is an approximation.</b> Real mortality isn't perfectly uniform
+        across a year, and your risk rises gradually as you age within it. Over an hour
+        or a day the error is negligible; the model is deliberately simple and
+        transparent rather than maximally precise.</p>
+      </div>
+
+      <h2>What this can't tell you</h2>
+      <ul>
+        <li><b>It's a population average.</b> The table describes everyone your age, sex,
+          and country combined. It knows nothing about your health, genetics, habits,
+          job, or driving record — the things that actually move your personal odds.</li>
+        <li><b>It's a period table, not a forecast.</b> It applies 2023's mortality rates
+          as if they were frozen. It is a snapshot of “people like you, last year,” not a
+          projection of your future, which will differ as medicine and conditions change.</li>
+        <li><b>Countries measure differently.</b> Data quality varies, especially where
+          civil registration is incomplete; the UN models and smooths these, but some
+          national figures carry more uncertainty than others.</li>
+        <li><b>Ages 100+ aren't modelled.</b> The table's final rung is age 99; the 100+
+          bucket is an open interval where the tabulated probability is 1, so we cap input at 99.</li>
+      </ul>
+
+      <h2>FAQ</h2>
+      <div class="faq-item">
+        <h3>Is this a medical or actuarial prediction?</h3>
+        <p>No. It's an illustrative statistic for general audiences. It is not medical
+          advice, not a diagnosis, and not the kind of individualized calculation an
+          insurer's actuary would use. If a number here worries you, talk to a doctor —
+          they can speak to <i>you</i>, which a life table never can.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Why are a young man's odds higher than a young woman's?</h3>
+        <p>Across almost every country, male mortality is higher at nearly every age —
+          most visibly the “accident hump” in late teens and twenties. The data reflects
+          this; choose “Average” to blend the two.</p>
+      </div>
+      <div class="faq-item">
+        <h3>My country isn't listed / looks off.</h3>
+        <p>The set is limited to the 237 locations the UN publishes single-age life
+          tables for. Very small populations and places with incomplete registration
+          carry wider uncertainty.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I trust the “1 in N” comparisons?</h3>
+        <p>The coin-flip comparison is exact maths. The real-world reference events
+          (lightning, lotteries, shark attacks) are rounded, widely-cited figures included
+          for intuition only — treat them as illustrative, not authoritative.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Where does my data go?</h3>
+        <p>Nowhere. There's no backend and no analytics. Your age, sex, and country never
+          leave your browser — the whole calculation happens on your device.</p>
+      </div>
+
+      <h2>Attribution</h2>
+      <p>
+        Source: <a href="https://population.un.org/wpp/" target="_blank" rel="noopener">United
+        Nations, Department of Economic and Social Affairs, Population Division (2024).
+        World Population Prospects 2024</a>. Used under
+        <a href="https://creativecommons.org/licenses/by/3.0/igo/" target="_blank" rel="noopener">CC BY 3.0 IGO</a>.
+        The United Nations does not endorse this project, and any errors in derivation or
+        presentation are ours, not theirs.
+      </p>
+
+      <h2>Disclaimer</h2>
+      <div class="callout">
+        <p>The Odds is an independent statistics experiment offered for informational and
+          entertainment purposes only, on an “as is” basis with no warranty of any kind. It is
+          <b>not medical, legal, financial, or actuarial advice</b>, and using it creates no
+          professional relationship. The numbers are population averages that may contain errors
+          or be out of date — please don't make decisions based on them. To the fullest extent
+          permitted by law, the creators accept no liability for any loss, harm, or distress
+          arising from use of this site. If anything here troubles you, please talk to a doctor
+          or someone you trust.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Data: <a href="https://population.un.org/wpp/" target="_blank" rel="noopener">UN World Population Prospects 2024</a> · CC BY 3.0 IGO</span>
+      <span class="foot-links">
+        <a href="index.html">Calculator</a>
+        <a href="about.html">About</a>
+      </span>
+      <p class="foot-disclaimer">
+        <b>Disclaimer.</b> The Odds is provided for general informational and entertainment
+        purposes only, on an “as is” basis with no warranties of any kind. It is not medical,
+        legal, financial, or actuarial advice and creates no professional relationship. The
+        figures are population-level statistical estimates that may be inaccurate or out of
+        date — do not rely on them for any decision. To the fullest extent permitted by law,
+        the creators accept no liability for any loss, harm, or distress arising from use of
+        this site.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

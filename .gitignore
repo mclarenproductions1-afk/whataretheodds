@@ -1,0 +1,7 @@
+# Cached UN source life tables (~190 MB each) fetched by data-build/build_data.py
+data-build/*.csv.gz
+*.csv.gz
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db

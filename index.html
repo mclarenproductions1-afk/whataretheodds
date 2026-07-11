@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>The Odds — your statistical odds of dying</title>
+  <meta name="description" content="Enter your age, sex, and country to see your statistical probability of dying in the next hour, day, week, month, and year — derived from UN 2024 life tables." />
+  <meta name="theme-color" content="#08080a" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="The Odds" />
+  <meta property="og:description" content="Your statistical odds of dying in the next hour, day, week, month, and year." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308080a'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23e9c46a'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="bg-grain" aria-hidden="true"></div>
+
+  <div class="loading" id="loading" aria-hidden="true">
+    <div class="l-inner"><div class="l-mark">the odds</div></div>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="index.html">The&nbsp;<em>Odds</em><span class="dot">.</span></a>
+    <nav class="nav">
+      <a href="index.html" class="active">Calculator</a>
+      <a href="methodology.html">Methodology</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="stage">
+      <!-- LANDING / FORM -->
+      <section class="landing" id="landing">
+        <span class="kicker">Memento mori · a statistical mirror</span>
+        <h1 class="headline">What are <em>the odds</em>?</h1>
+        <p class="dek">
+          Every hour carries a number. Enter yours below to see the statistical
+          probability that the next hour, day, week, month, and year is your last —
+          drawn from national mortality tables.
+        </p>
+
+        <form class="card" id="form" autocomplete="off">
+          <div class="field">
+            <label for="age">Your age</label>
+            <div class="age-row">
+              <input class="age-num" id="age" type="number" inputmode="numeric"
+                     min="0" max="99" value="30" aria-label="Age in years" />
+              <div class="range-wrap">
+                <input type="range" id="ageRange" min="0" max="99" value="30" aria-label="Age slider" />
+                <div class="range-scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>99</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Sex</label>
+            <div class="segment" id="sex" role="group" aria-label="Sex">
+              <button type="button" data-sex="f" aria-pressed="false">Female</button>
+              <button type="button" data-sex="m" aria-pressed="true">Male</button>
+              <button type="button" data-sex="a" aria-pressed="false">Average</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="country">Country</label>
+            <div class="select-wrap">
+              <select class="country" id="country" aria-label="Country"></select>
+            </div>
+          </div>
+
+          <button type="submit" class="reveal">
+            Reveal the odds <span class="arrow">→</span>
+          </button>
+
+          <p class="form-note">
+            A statistical estimate for a population, not a prediction about you.
+            <a href="methodology.html">How this works ↗</a>
+          </p>
+        </form>
+      </section>
+
+      <!-- RESULTS (built by app.js) -->
+      <section class="results" id="results" aria-live="polite"></section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>Data: <a href="https://population.un.org/wpp/" target="_blank" rel="noopener">UN World Population Prospects 2024</a> · CC BY 3.0 IGO</span>
+      <span class="foot-links">
+        <a href="methodology.html">Methodology</a>
+        <a href="about.html">About</a>
+      </span>
+      <p class="foot-disclaimer">
+        <b>Disclaimer.</b> The Odds is provided for general informational and entertainment
+        purposes only, on an “as is” basis with no warranties of any kind. It is not medical,
+        legal, financial, or actuarial advice and creates no professional relationship. The
+        figures are population-level statistical estimates that may be inaccurate or out of
+        date — do not rely on them for any decision. To the fullest extent permitted by law,
+        the creators accept no liability for any loss, harm, or distress arising from use of
+        this site.
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
